@@ -1,2 +1,1 @@
-# Stockwise-
-Software engineering project.
+#Stockwise
