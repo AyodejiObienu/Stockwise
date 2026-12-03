@@ -30,4 +30,36 @@ public class GuideCause {
 
     public GuideCause() {
     }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getCause() {
+        return cause;
+    }
+
+    public void setCause(String cause) {
+        this.cause = cause;
+    }
+
+    public String getSolution() {
+        return solution;
+    }
+
+    public void setSolution(String solution) {
+        this.solution = solution;
+    }
+
+    public TroubleshootingGuide getGuide() {
+        return guide;
+    }
+
+    public void setGuide(TroubleshootingGuide guide) {
+        this.guide = guide;
+    }
 }
