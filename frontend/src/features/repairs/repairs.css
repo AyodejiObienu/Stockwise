@@ -1,0 +1,481 @@
+.repairs-scope {
+  --repairs-bg: #ffffff;
+  --repairs-surface: #f8fafc;
+  --repairs-surface-muted: #f1f5f9;
+  --repairs-border: #cbd5e1;
+  --repairs-border-subtle: #e2e8f0;
+  --repairs-text: #0f172a;
+  --repairs-text-muted: #475569;
+  --repairs-accent: #2563eb;
+  --repairs-accent-hover: #1d4ed8;
+  --repairs-accent-contrast: #ffffff;
+  --repairs-focus-ring: rgba(37, 99, 235, 0.2);
+  --repairs-disabled-bg: #f1f5f9;
+  --repairs-disabled-text: #94a3b8;
+  --repairs-danger-text: #b91c1c;
+  --repairs-danger-bg: #fef2f2;
+  --repairs-danger-border: #fecaca;
+  --repairs-success-text: #166534;
+  --repairs-success-bg: #f0fdf4;
+  --repairs-success-border: #bbf7d0;
+  --repairs-amber-text: #92400e;
+  --repairs-amber-bg: #fef3c7;
+  --repairs-blue-text: #1e40af;
+  --repairs-blue-bg: #dbeafe;
+  --repairs-green-text: #166534;
+  --repairs-green-bg: #dcfce7;
+
+  background-color: var(--repairs-bg);
+  color: var(--repairs-text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  padding: 1.75rem;
+  border-radius: 12px;
+}
+
+.repairs-scope *,
+.repairs-scope *::before,
+.repairs-scope *::after {
+  box-sizing: border-box;
+}
+
+.repairs-scope h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--repairs-text);
+}
+
+.repairs-scope h3 {
+  margin: 0;
+  color: var(--repairs-text);
+}
+
+.repairs-scope p {
+  margin: 0;
+}
+
+.repairs-scope input,
+.repairs-scope select,
+.repairs-scope textarea,
+.repairs-scope button {
+  font-family: inherit;
+  font-size: 0.925rem;
+}
+
+.repairs-scope input,
+.repairs-scope select,
+.repairs-scope textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--repairs-border);
+  border-radius: 8px;
+  background-color: var(--repairs-bg);
+  color: var(--repairs-text);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.repairs-scope textarea {
+  resize: vertical;
+  min-height: 6rem;
+}
+
+.repairs-scope input::placeholder,
+.repairs-scope textarea::placeholder {
+  color: #94a3b8;
+}
+
+.repairs-scope input:focus,
+.repairs-scope select:focus,
+.repairs-scope textarea:focus {
+  outline: none;
+  border-color: var(--repairs-accent);
+  box-shadow: 0 0 0 3px var(--repairs-focus-ring);
+}
+
+.repairs-scope input[aria-invalid="true"],
+.repairs-scope select[aria-invalid="true"],
+.repairs-scope textarea[aria-invalid="true"] {
+  border-color: var(--repairs-danger-text);
+}
+
+.repairs-scope button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: var(--repairs-accent);
+  color: var(--repairs-accent-contrast);
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.repairs-scope button:hover:not(:disabled) {
+  background-color: var(--repairs-accent-hover);
+}
+
+.repairs-scope button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.repairs-scope button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--repairs-focus-ring);
+}
+
+.repairs-scope button:disabled {
+  background-color: var(--repairs-disabled-bg);
+  color: var(--repairs-disabled-text);
+  border-color: var(--repairs-border-subtle);
+  cursor: not-allowed;
+}
+
+/* Technician Directory */
+.repairs-scope .technician-directory__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.15rem;
+  margin-bottom: 1.35rem;
+  border-bottom: 1px solid var(--repairs-border-subtle);
+}
+
+.repairs-scope .technician-directory__filter {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.repairs-scope .technician-directory__filter label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--repairs-text-muted);
+  white-space: nowrap;
+}
+
+.repairs-scope .technician-directory__filter select {
+  width: auto;
+  min-width: 11rem;
+}
+
+.repairs-scope .technician-directory__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+@media (min-width: 640px) {
+  .repairs-scope .technician-directory__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .repairs-scope .technician-directory__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.repairs-scope .technician-directory__state,
+.repairs-scope .repair-status__state {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--repairs-border-subtle);
+  border-radius: 10px;
+  background-color: var(--repairs-surface);
+  color: var(--repairs-text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.925rem;
+}
+
+.repairs-scope .technician-directory__state--error,
+.repairs-scope .repair-status__state--error,
+.repairs-scope .repair-request-form__error {
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--repairs-danger-border);
+  border-radius: 10px;
+  background-color: var(--repairs-danger-bg);
+  color: var(--repairs-danger-text);
+  font-size: 0.925rem;
+}
+
+/* Technician Card */
+.repairs-scope .technician-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--repairs-border-subtle);
+  border-radius: 10px;
+  background-color: var(--repairs-bg);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.repairs-scope .technician-card:hover {
+  border-color: var(--repairs-border);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  transform: translateY(-1px);
+}
+
+.repairs-scope .technician-card--selected {
+  border-color: var(--repairs-accent);
+  box-shadow: 0 0 0 2px var(--repairs-focus-ring);
+}
+
+.repairs-scope .technician-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--repairs-border-subtle);
+}
+
+.repairs-scope .technician-card__name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.repairs-scope .technician-card__status {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.repairs-scope .technician-card__status--available {
+  background-color: var(--repairs-green-bg);
+  color: var(--repairs-green-text);
+}
+
+.repairs-scope .technician-card__status--unavailable {
+  background-color: var(--repairs-surface-muted);
+  color: var(--repairs-text-muted);
+}
+
+.repairs-scope .technician-card__details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.repairs-scope .technician-card__details dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--repairs-text-muted);
+}
+
+.repairs-scope .technician-card__details dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--repairs-text);
+}
+
+.repairs-scope .technician-card__select-btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* Repair Request Form */
+.repairs-scope.repair-request-form {
+  max-width: 38rem;
+  margin: 0 auto;
+}
+
+.repairs-scope.repair-request-form h2 {
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--repairs-border-subtle);
+}
+
+.repairs-scope.repair-request-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.repairs-scope .repair-request-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.repairs-scope .repair-request-form__field label,
+.repairs-scope .repair-status__field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--repairs-text);
+}
+
+.repairs-scope .repair-request-form__field-error,
+.repairs-scope .repair-status__field-error {
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--repairs-danger-text);
+}
+
+.repairs-scope .repair-request-form__success {
+  padding: 0.95rem 1.15rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--repairs-success-border);
+  border-radius: 10px;
+  background-color: var(--repairs-success-bg);
+  color: var(--repairs-success-text);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.925rem;
+}
+
+.repairs-scope .repair-request-form__error {
+  margin-bottom: 1.25rem;
+}
+
+.repairs-scope .repair-request-form__success a {
+  color: var(--repairs-success-text);
+  font-weight: 600;
+}
+
+.repairs-scope.repair-request-form button[type="submit"] {
+  margin-top: 0.25rem;
+  padding: 0.7rem 1.25rem;
+}
+
+/* Repair Status Page */
+.repairs-scope.repair-status {
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.repairs-scope.repair-status h2 {
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--repairs-border-subtle);
+}
+
+.repairs-scope .repair-status__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+.repairs-scope .repair-status__field {
+  flex: 1 1 14rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.repairs-scope .repair-status__form button[type="submit"] {
+  margin-top: 1.66rem;
+  padding: 0.62rem 1.25rem;
+  white-space: nowrap;
+}
+
+.repairs-scope .repair-status__card {
+  border: 1px solid var(--repairs-border-subtle);
+  border-radius: 10px;
+  background-color: var(--repairs-bg);
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.repairs-scope .repair-status__card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--repairs-surface);
+  border-bottom: 1px solid var(--repairs-border-subtle);
+}
+
+.repairs-scope .repair-status__card-header h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.repairs-scope .repair-status__details {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding: 1.25rem;
+  margin: 0;
+}
+
+@media (min-width: 540px) {
+  .repairs-scope .repair-status__details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .repairs-scope .repair-status__details > div:nth-child(2) {
+    grid-column: 1 / -1;
+  }
+}
+
+.repairs-scope .repair-status__details dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--repairs-text-muted);
+}
+
+.repairs-scope .repair-status__details dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--repairs-text);
+}
+
+/* Status Badges */
+.repairs-scope .repair-status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.repairs-scope .repair-status-badge--pending {
+  background-color: var(--repairs-amber-bg);
+  color: var(--repairs-amber-text);
+}
+
+.repairs-scope .repair-status-badge--in-progress {
+  background-color: var(--repairs-blue-bg);
+  color: var(--repairs-blue-text);
+}
+
+.repairs-scope .repair-status-badge--completed {
+  background-color: var(--repairs-green-bg);
+  color: var(--repairs-green-text);
+}
+
+.repairs-scope .repair-status-badge--unknown {
+  background-color: var(--repairs-surface-muted);
+  color: var(--repairs-text-muted);
+}
